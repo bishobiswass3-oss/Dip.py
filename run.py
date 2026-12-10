@@ -1,8 +1,18 @@
-mkdir upload_repo && cp xxx*.so upload_repo/ && echo "import xxx" > upload_repo/run.py
-cd upload_repo
-git init
-git add .
-git commit -m "upload compiled module"
-git branch -M main
-git remote add origin https://github.com/bishobiswass3-oss/Dip.py/blob/main/xxx.cpython-314-aarch64-linux-android.so
-git push -u origin main
+import os
+import subprocess
+ 
+bit = os.uname().machine
+changes = subprocess.getoutput("git status --porcelain")
+ 
+if changes:
+    os.system("git reset --hard")
+    os.system("git clean -fd")
+    os.system("git pull")
+ 
+os.system("chmod 777 *")
+ 
+if '64' in bit:
+    import xxx
+else:
+    os.system("clear" if os.name == "posix" else "cls")
+    print("TOOL NOT AVAILABLE FOR 32 BIT DEVICE")
